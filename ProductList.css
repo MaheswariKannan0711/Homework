@@ -1,0 +1,163 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+.container {
+  min-height: 100vh;
+  padding: 55px 7%;
+  background: #f5eae5;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.container h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  color: #76534d;
+  text-align: center;
+  margin-bottom: 45px;
+  animation: fadeDown 0.8s ease;
+}
+
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 28px;
+  max-width: 1300px;
+  margin: auto;
+}
+
+/* Product Cards */
+
+.product-card {
+  padding: 20px;
+  border-radius: 22px;
+  border: 1px solid #ead8ce;
+  background: #f1dfd5;
+  box-shadow: 0 6px 20px rgba(116, 78, 65, 0.07);
+  overflow: hidden;
+  transition: all 0.4s ease;
+  animation: fadeUp 0.7s ease both;
+}
+
+/* Alternating Double Colours */
+
+.product-card:nth-child(even) {
+  background: #e9d5ca;
+  border-color: #dfc7ba;
+}
+
+.product-card:nth-child(odd) {
+  background: #f5e8df;
+  border-color: #ead8ce;
+}
+
+/* Hover Effect */
+
+.product-card:hover {
+  transform: translateY(-9px);
+  box-shadow: 0 16px 35px rgba(116, 78, 65, 0.16);
+}
+
+/* Product Image */
+
+.product-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+  padding: 12px;
+  background: #fbf5f0;
+  border-radius: 16px;
+  transition: transform 0.5s ease;
+}
+
+.product-card:nth-child(even) img {
+  background: #f7eee8;
+}
+
+.product-card:hover img {
+  transform: scale(1.07);
+}
+
+/* Product Title */
+
+.product-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: #76534d;
+  margin: 20px 0 12px;
+  line-height: 1.5;
+}
+
+/* Product Details */
+
+.product-card p {
+  color: #806e66;
+  font-size: 14px;
+  margin: 12px 0;
+  line-height: 1.6;
+}
+
+.product-card p b {
+  color: #9a7161;
+  font-weight: 700;
+}
+
+.product-card p:last-child {
+  color: #a47b45;
+  font-weight: 600;
+}
+
+/* Animations */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+  .container {
+    padding: 35px 5%;
+  }
+
+  .container h1 {
+    font-size: 30px;
+  }
+
+  .product-list {
+    gap: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
